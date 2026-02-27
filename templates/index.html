@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>My GitHub Portfolio</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 10px;
+            color: white;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            opacity: 0.9;
+        }
+
+        .profile {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .profile h2 {
+            margin-bottom: 10px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .repo-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .repo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+        }
+
+        .repo-card h2 {
+            margin: 0 0 10px;
+            font-size: 1.4rem;
+        }
+
+        .repo-card a {
+            text-decoration: none;
+            color: #5a67d8;
+            font-weight: bold;
+        }
+
+        .repo-card a:hover {
+            text-decoration: underline;
+        }
+
+        .description {
+            font-size: 0.95rem;
+            color: #666;
+            margin-top: 8px;
+            min-height: 40px;
+        }
+
+        .meta {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .lang {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4338ca;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .updated {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>My GitHub Portfolio</h1>
+    <p>作成したプロジェクト一覧</p>
+</header>
+
+<section class="profile">
+    <h2>About Me</h2>
+    <p>
+        福田一心 / バックエンド志望エンジニア<br>
+        Java・Spring Boot・Djangoを中心にWebアプリ開発をしています。
+    </p>
+</section>
+
+<div class="container">
+    <div class="repo-grid">
+        {% for repo in repos %}
+        <div class="repo-card">
+            <h2>
+                <a href="{{ repo.html_url }}" target="_blank">
+                    {{ repo.name }}
+                </a>
+            </h2>
+
+            <p class="description">
+                {{ repo.description if repo.description else "No description" }}
+            </p>
+
+            <p class="meta">
+                {% if repo.language %}
+                    <span class="lang">{{ repo.language }}</span>
+                {% endif %}
+                ⭐ {{ repo.stargazers_count }}
+            </p>
+
+            <p class="updated">
+                Last updated: {{ repo.updated_at[:10] }}
+            </p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<footer>
+    © 2026 My Portfolio
+</footer>
+
+</body>
+</html>
