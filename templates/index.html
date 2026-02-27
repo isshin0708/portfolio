@@ -26,17 +26,64 @@
             opacity: 0.9;
         }
 
+        /* ===== Profile Card ===== */
         .profile {
-            max-width: 800px;
-            margin: 0 auto 40px;
+            max-width: 900px;
+            margin: 30px auto 10px;
+            padding: 30px 40px;
             text-align: center;
             color: white;
+
+            /* ガラス風カード */
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
         }
 
         .profile h2 {
+            font-size: 2rem;
             margin-bottom: 10px;
         }
 
+        .profile .name {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0 5px;
+        }
+
+        .profile .role {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .profile .intro {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        /* GitHub Button */
+        .github-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 26px;
+            background: white;
+            color: #5a67d8;
+            font-weight: bold;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: 0.25s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .github-btn:hover {
+            transform: translateY(-3px);
+            background: #eef2ff;
+        }
+
+        /* ===== Repo Section ===== */
         .container {
             max-width: 1100px;
             margin: 40px auto;
@@ -123,10 +170,25 @@
 
 <section class="profile">
     <h2>About Me</h2>
-    <p>
-        福田一心 / バックエンド志望エンジニア<br>
-        Java・Spring Boot・Djangoを中心にWebアプリ開発をしています。
+    <p class="name">福田 一心</p>
+    <p class="role">バックエンド志望エンジニア</p>
+    <p class="intro">
+        Java・Pythonを用いたバックエンド開発を中心に<br>
+        Webアプリケーションを設計・実装しています。<br><br>
+    
+        REST API設計、DB設計、CRUD機能の実装が得意で、<br>
+        Spring Boot・Djangoを用いた開発経験があります。<br><br>
+    
+        ■ 技術スタック<br>
+        言語：Java / Python<br>
+        フレームワーク：Spring Boot / Django / Flask<br>
+        データベース：PostgreSQL / SQLite<br>
+        インフラ：Render / AWS（学習中）
     </p>
+
+    <a class="github-btn" href="https://github.com/isshin0708" target="_blank">
+        GitHubを見る
+    </a>
 </section>
 
 <div class="container">
